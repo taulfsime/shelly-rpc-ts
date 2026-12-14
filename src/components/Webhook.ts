@@ -16,6 +16,7 @@ import { shelly_humidity_webhook_event_t } from './Humidity.js';
 import { shelly_illuminance_webhook_event_t } from './Illuminance.js';
 import { shelly_input_webhook_event_t } from './Input.js';
 import { shelly_ircode_webhook_event_t } from './IRComponents/IRCode.js';
+import { shelly_ledstrip_webhook_event_t } from './LedStrip.js';
 import { shelly_light_webhook_event_t } from './Light.js';
 import { shelly_lnm_webhook_event_t } from './LNM.js';
 import { shelly_occupancy_webhook_event_t } from './Occupancy.js';
@@ -53,6 +54,7 @@ export type shelly_webhook_event_t =
   | shelly_illuminance_webhook_event_t
   | shelly_input_webhook_event_t
   | shelly_ircode_webhook_event_t
+  | shelly_ledstrip_webhook_event_t
   | shelly_light_webhook_event_t
   | shelly_lnm_webhook_event_t
   | shelly_occupancy_webhook_event_t

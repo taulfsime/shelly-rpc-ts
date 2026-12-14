@@ -42,11 +42,29 @@ export type shelly_virtual_component_status_source_t =
   | 'sys'
   | 'err';
 
+// '' hides it too; a string, so a view the apps add still fits
+export type shelly_virtual_component_view_t =
+  | 'toggle'
+  | 'slider'
+  | 'field'
+  | 'dropdown'
+  | 'select'
+  | 'label'
+  | 'progressbar'
+  | 'button'
+  | 'image'
+  | 'hidden'
+  | ''
+  | (string & {});
+
+// opaque to the firmware (any JSON, at most 512 characters); ui is what the
+// Shelly apps and the device's web read
 export type shelly_virtual_component_meta_t<
   T extends Record<string, unknown> = {},
 > = null | {
   ui?: {
-    view?: string;
+    view?: shelly_virtual_component_view_t;
+    icon?: string | null; // an image url
   } & T;
   [key: string]: unknown;
 };

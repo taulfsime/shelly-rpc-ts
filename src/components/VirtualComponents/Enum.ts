@@ -26,6 +26,7 @@ export type shelly_enum_config_t = {
   default_value: shelly_enum_option_t | null;
   meta: shelly_virtual_component_meta_t<{
     titles?: Record<shelly_enum_option_t, string | null>;
+    images?: Record<shelly_enum_option_t, string | null> | null; // the image view's, urls
   }>;
 };
 

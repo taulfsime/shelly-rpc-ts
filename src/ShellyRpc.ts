@@ -10,9 +10,20 @@ import { shelly_group_rpc_method_map_t } from './components/VirtualComponents/Gr
 import { shelly_humidity_rpc_method_map_t } from './components/Humidity.js';
 import { shelly_illuminance_rpc_method_map_t } from './components/Illuminance.js';
 import { shelly_input_rpc_method_map_t } from './components/Input.js';
-import { shelly_ir_rpc_method_map_t } from './components/IRComponents/IR.js';
-import { shelly_ircode_rpc_method_map_t } from './components/IRComponents/IRCode.js';
-import { shelly_irdevice_rpc_method_map_t } from './components/IRComponents/IRDevice.js';
+import {
+  shelly_ir_raw_receive_event_t,
+  shelly_ir_rpc_method_map_t,
+} from './components/IRComponents/IR.js';
+import {
+  shelly_ircode_emit_event_t,
+  shelly_ircode_receive_event_t,
+  shelly_ircode_rpc_method_map_t,
+} from './components/IRComponents/IRCode.js';
+import {
+  shelly_irdevice_code_learned_event_t,
+  shelly_irdevice_learning_timeout_event_t,
+  shelly_irdevice_rpc_method_map_t,
+} from './components/IRComponents/IRDevice.js';
 import { shelly_light_rpc_method_map_t } from './components/Light.js';
 import { shelly_lnm_rpc_method_map_t } from './components/LNM.js';
 import { shelly_mqtt_rpc_method_map_t } from './components/MQTT.js';
@@ -119,8 +130,12 @@ import { shelly_storage_rpc_method_map_t } from './components/Storage.js';
 import { shelly_prorgbwwpm_rpc_method_map_t } from './components/ProRGBWWPM.js';
 import { shelly_ledstrip_rpc_method_map_t } from './components/LedStrip.js';
 import { shelly_streamer_rpc_method_map_t } from './components/Streamer.js';
+import { shelly_ir_ui_rpc_method_map_t } from './components/IRComponents/IR_UI.js';
+import { shelly_powerstrip_ui_rpc_method_map_t } from './components/PowerStrip_UI.js';
 
 type shelly_rpc_method_map_t = shelly_device_rpc_method_map_t &
+  shelly_powerstrip_ui_rpc_method_map_t &
+  shelly_ir_ui_rpc_method_map_t &
   shelly_ble_rpc_method_map_t &
   shelly_bm_rpc_method_map_t &
   shelly_cb_rpc_method_map_t &
@@ -238,23 +253,26 @@ export type shelly_rpc_method_error_t = {
   message: string;
 };
 
+export type shelly_rpc_auth_algorithm_t = 'SHA-256' | 'MD5';
+
+// the challenge in a 401; nonce a base64 string (a number, with nc, on older firmware)
 export type shelly_rpc_auth_response_t = {
   auth_type: 'digest';
   realm: NonNullable<shelly_device_info_data_t['auth_domain']>;
-  nonce: number;
-  algorithm: 'SHA-256';
-  nc: number;
+  nonce: string | number;
+  algorithm: shelly_rpc_auth_algorithm_t; // the best the password supports
+  nc?: number;
 };
 
 export type shelly_rpc_auth_request_t = {
   realm: shelly_rpc_auth_response_t['realm'];
   username: string;
   nonce: shelly_rpc_auth_response_t['nonce'];
-  cnonce: shelly_rpc_auth_response_t['nonce'];
+  cnonce: string | number;
+  nc?: string; // hex ("00000001"), counts up per nonce; missing: 1
   response: string;
-  algorithm: shelly_rpc_auth_response_t['algorithm'];
+  algorithm: shelly_rpc_auth_algorithm_t;
 };
-
 export type shelly_rpc_msg_request_id_t = string | number;
 
 export type shelly_rpc_msg_request_t<
@@ -333,7 +351,12 @@ export type shelly_rpc_known_event_t =
   | shelly_bthome_device_discovered_event_t
   | shelly_bthome_discovery_done_event_t
   | shelly_emdata_data_event_t
-  | shelly_em1data_data_event_t;
+  | shelly_em1data_data_event_t
+  | shelly_ir_raw_receive_event_t
+  | shelly_irdevice_code_learned_event_t
+  | shelly_irdevice_learning_timeout_event_t
+  | shelly_ircode_emit_event_t
+  | shelly_ircode_receive_event_t;
 
 export type shelly_rpc_notification_notify_event_t =
   shelly_rpc_notification_base_t & {
@@ -435,6 +458,6 @@ export function isRpcAuthResponse(
     typeof response.realm === 'string' &&
     'nonce' in response &&
     'algorithm' in response &&
-    response.algorithm === 'SHA-256'
+    (response.algorithm === 'SHA-256' || response.algorithm === 'MD5')
   );
 }

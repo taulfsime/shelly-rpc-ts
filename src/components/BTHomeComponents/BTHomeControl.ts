@@ -1,8 +1,13 @@
 import { shelly_component_id_t } from '../../ShellyComponents.js';
+import { shelly_cct_key_t } from '../CCT.js';
 import { shelly_cover_key_t } from '../Cover.js';
+import { shelly_ledstrip_key_t } from '../LedStrip.js';
 import { shelly_light_key_t } from '../Light.js';
+import { shelly_rgb_key_t } from '../RGB.js';
+import { shelly_rgbcct_key_t } from '../RGBCCT.js';
+import { shelly_rgbw_key_t } from '../RGBW.js';
 import { shelly_switch_key_t } from '../Switch.js';
-import { optional_recursive_t } from '../helpers.js';
+import { only_one_prop_t, optional_recursive_t } from '../helpers.js';
 import {
   shelly_bthomedevice_event_t,
   shelly_bthomedevice_key_t,
@@ -29,20 +34,34 @@ type shelly_bthomecontrol_input_cover_action_t =
   | 'open'
   | 'cycle'
   | 'step_up'
-  | 'step_down';
+  | 'step_down'
+  | 'step_cycle';
 type shelly_bthomecontrol_input_switch_action_t = 'on' | 'off' | 'toggle';
 type shelly_bthomecontrol_input_light_action_t =
   | 'on'
   | 'off'
   | 'toggle'
   | 'dim_up'
-  | 'dim_down';
+  | 'dim_down'
+  | 'dim_cycle';
 
-type shelly_bthomecontrol_output_key_t =
+// the firmware doesn't check an action against the output's type
+export type shelly_bthomecontrol_action_t =
+  | shelly_bthomecontrol_input_cover_action_t
+  | shelly_bthomecontrol_input_switch_action_t
+  | shelly_bthomecontrol_input_light_action_t;
+
+export type shelly_bthomecontrol_output_key_t =
   | shelly_cover_key_t
   | shelly_switch_key_t
-  | shelly_light_key_t;
+  | shelly_light_key_t
+  | shelly_rgb_key_t
+  | shelly_rgbw_key_t
+  | shelly_rgbcct_key_t
+  | shelly_cct_key_t
+  | shelly_ledstrip_key_t;
 
+// one per output type, the actions that make sense for it
 export type shelly_bthomecontrol_mapping_t =
   | {
       output: shelly_cover_key_t;
@@ -57,14 +76,24 @@ export type shelly_bthomecontrol_mapping_t =
       }>[];
     }
   | {
-      output: shelly_light_key_t;
+      output: Exclude<
+        shelly_bthomecontrol_output_key_t,
+        shelly_cover_key_t | shelly_switch_key_t
+      >;
       inputs: shelly_bthomecontrol_input_body_t<{
         action: shelly_bthomecontrol_input_light_action_t;
       }>[];
     };
 
+// what the firmware takes: any output, any action (an output read at runtime)
+export type shelly_bthomecontrol_any_mapping_t = {
+  output: shelly_bthomecontrol_output_key_t;
+  inputs: shelly_bthomecontrol_input_body_t<{
+    action: shelly_bthomecontrol_action_t;
+  }>[];
+};
+
 type shelly_bthomecontrol_learning_stage_t =
-  | 'pairing'
   | 'press'
   | 'done'
   | 'remove'
@@ -72,7 +101,7 @@ type shelly_bthomecontrol_learning_stage_t =
 
 type shelly_bthomecontrol_learning_err_t = {
   code: number;
-  msg: string | null;
+  msg: string;
 };
 
 export type shelly_bthomecontrol_type_t = 'bthomecontrol';
@@ -89,7 +118,7 @@ export type shelly_bthomecontrol_learning_t = {
   stage: shelly_bthomecontrol_learning_stage_t;
   err: shelly_bthomecontrol_learning_err_t | null;
   ts: number;
-  duration: number | null;
+  duration: number;
 };
 
 // the firmware sends no id; learning is null once pairing ends
@@ -120,10 +149,10 @@ export type shelly_bthomecontrol_rpc_method_map_t = {
     result: shelly_bthomecontrol_config_t;
   };
   'BTHomeControl.StartLearning': {
-    params: {
-      input_id?: shelly_component_id_t;
-      component_key?: shelly_bthomecontrol_output_key_t;
-    };
+    params: only_one_prop_t<{
+      input_id: shelly_component_id_t;
+      component_key: shelly_bthomecontrol_output_key_t;
+    }>;
     result: null;
   };
   'BTHomeControl.StopLearning': {
@@ -146,11 +175,10 @@ export type shelly_bthomecontrol_rpc_method_map_t = {
       id: shelly_component_id_t;
       offset: number;
       total: number;
-      blu_remote_cover_mode?: 0 | 1; // cover outputs only
-    } & shelly_bthomecontrol_mapping_t;
+    } & shelly_bthomecontrol_any_mapping_t;
   };
   'BTHomeControl.Create': {
-    params: shelly_bthomecontrol_mapping_t;
+    params: shelly_bthomecontrol_mapping_t | shelly_bthomecontrol_any_mapping_t;
     result: {
       id: shelly_component_id_t;
     };
@@ -158,7 +186,7 @@ export type shelly_bthomecontrol_rpc_method_map_t = {
   'BTHomeControl.Update': {
     params: {
       id: shelly_component_id_t;
-    } & shelly_bthomecontrol_mapping_t;
+    } & (shelly_bthomecontrol_mapping_t | shelly_bthomecontrol_any_mapping_t);
     result: null;
   };
   'BTHomeControl.Enumerate': {

@@ -23,6 +23,7 @@ export type shelly_boolean_config_t = {
   default_value: boolean;
   meta: shelly_virtual_component_meta_t<{
     titles?: [string, string]; // [off, on]
+    buttonIcons?: [string | null, string | null] | null; // [off, on], image urls
   }>;
 };
 

@@ -69,7 +69,7 @@ export type shelly_switch_config_t = {
   power_restore_delay_enable?: boolean; // waits before the power-on state
   power_restore_delay?: number; // seconds
   autorecover_voltage_errors: boolean;
-  input_id?: 0 | 1;
+  input_id?: shelly_component_id_t; // an existing input; setting it needs a restart
   power_limit?: number;
   voltage_limit?: number;
   undervoltage_limit?: number;

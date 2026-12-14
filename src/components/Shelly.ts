@@ -20,6 +20,13 @@ type shelly_rpc_components_list_item_t<
   attrs?: shelly_component_attrs_t<shelly_component_type_t<K>>;
 };
 
+export type shelly_device_provision_t =
+  | 'pending'
+  | 'confirmed'
+  | 'complete'
+  | 'locked'
+  | 'unmanaged';
+
 export type shelly_device_info_data_t = {
   name: string | null;
   id: shelly_device_id_t;
@@ -40,6 +47,7 @@ export type shelly_device_info_data_t = {
   jti?: string;
   jwt?: shelly_xmod_info;
   enhanced_security?: boolean;
+  provision?: shelly_device_provision_t; // since 1.7.5; unmanaged since 1.8
 } & {
   [k: `svc${shelly_component_id_t}`]: {
     type: shelly_service_identifier_type_t;

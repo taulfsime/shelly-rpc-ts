@@ -50,9 +50,13 @@ export type shelly_sys_config_t = {
     sys_btn_toggle?: boolean;
     tls_check_cert_validity_time?: boolean; // only without enhanced_security
     enhanced_security: boolean; // can only be turned on; applies after a restart
+    // only with BLE control; false: learning starts only by BTHomeControl.StartLearning
+    bthomecontrol_input_learn?: boolean;
   };
   location: shelly_device_location_t;
   debug: {
+    level: number;
+    file_level: string | null;
     mqtt: {
       enable: boolean;
     };
@@ -60,9 +64,9 @@ export type shelly_sys_config_t = {
       enable: boolean;
     };
     udp: {
-      enable: boolean;
+      addr: string | null; // host:port; null disables it
     };
-    file_log: {
+    file_log?: {
       enable: boolean;
     };
   };
@@ -131,11 +135,21 @@ export type shelly_sys_status_t = {
   default_config?: {
     exists: boolean;
     created?: number;
+    max_size?: number;
+    error?: string | null;
   };
+  // while a scan runs; null in the notification that ends it
   discovery?: {
     started_at: number;
     duration: number;
-  };
+  } | null;
+  // while the first setup's window is open; null in the notification that closes it
+  provisioning?: {
+    stage: 'pending' | 'confirmed';
+    started_at: number; // unix time
+    started_ut: number; // uptime
+    duration: number;
+  } | null;
 };
 
 export type shelly_sys_discovery_result_t = {

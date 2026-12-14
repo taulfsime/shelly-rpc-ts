@@ -139,12 +139,16 @@ export {
   shelly_ir_status_t,
   shelly_ir_key_t,
   shelly_ir_type_t,
+  shelly_ir_timings_t,
+  shelly_ir_raw_receive_event_t,
 } from './components/IRComponents/IR.js';
 export {
   shelly_irdevice_config_t,
   shelly_irdevice_status_t,
   shelly_irdevice_key_t,
   shelly_irdevice_type_t,
+  shelly_irdevice_code_learned_event_t,
+  shelly_irdevice_learning_timeout_event_t,
 } from './components/IRComponents/IRDevice.js';
 export {
   shelly_ircode_config_t,
@@ -152,7 +156,17 @@ export {
   shelly_ircode_key_t,
   shelly_ircode_type_t,
   shelly_ircode_webhook_event_t,
+  shelly_ircode_emit_event_t,
+  shelly_ircode_receive_event_t,
 } from './components/IRComponents/IRCode.js';
+export {
+  shelly_ir_ui_config_t,
+  shelly_ir_ui_status_t,
+  shelly_ir_ui_key_t,
+  shelly_ir_ui_type_t,
+  shelly_ir_ui_indication_t,
+  shelly_ir_ui_indication_key_t,
+} from './components/IRComponents/IR_UI.js';
 export {
   shelly_bthomesensor_config_t,
   shelly_bthomesensor_status_t,
@@ -174,6 +188,9 @@ export {
   shelly_bthomecontrol_key_t,
   shelly_bthomecontrol_type_t,
   shelly_bthomecontrol_mapping_t,
+  shelly_bthomecontrol_any_mapping_t,
+  shelly_bthomecontrol_action_t,
+  shelly_bthomecontrol_output_key_t,
   shelly_bthomecontrol_learning_t,
 } from './components/BTHomeComponents/BTHomeControl.js';
 export {
@@ -427,6 +444,7 @@ export {
   shelly_virtual_component_key_t,
   shelly_virtual_component_status_source_t,
   shelly_virtual_component_meta_t,
+  shelly_virtual_component_view_t,
   shelly_virtual_attrs_t,
   shelly_virtual_attrs_t as shelly_number_attrs_t,
   shelly_virtual_attrs_t as shelly_boolean_attrs_t,
@@ -439,6 +457,9 @@ export {
   shelly_plugs_ui_type_t,
   shelly_plugs_ui_status_t,
   shelly_plugs_ui_config_t,
+  shelly_plugs_ui_set_config_t,
+  shelly_plugs_ui_led_t,
+  shelly_plugs_ui_night_mode_t,
 } from './components/PlugS_UI.js';
 export {
   shelly_pluguk_ui_key_t,
@@ -446,6 +467,12 @@ export {
   shelly_pluguk_ui_status_t,
   shelly_pluguk_ui_config_t,
 } from './components/PlugUK_UI.js';
+export {
+  shelly_powerstrip_ui_config_t,
+  shelly_powerstrip_ui_status_t,
+  shelly_powerstrip_ui_key_t,
+  shelly_powerstrip_ui_type_t,
+} from './components/PowerStrip_UI.js';
 export {
   shelly_ht_ui_key_t,
   shelly_ht_ui_type_t,
@@ -482,6 +509,12 @@ export {
   shelly_blutrv_status_t,
   shelly_blutrv_config_t,
   shelly_blutrv_webhook_event_t,
+  shelly_blutrv_remote_flag_t,
+  shelly_blutrv_remote_trv_config_t,
+  shelly_blutrv_remote_config_t,
+  shelly_blutrv_remote_trv_status_t,
+  shelly_blutrv_remote_status_t,
+  shelly_blutrv_remote_device_info_t,
 } from './components/BluTrv.js';
 export {
   shelly_blumcb_key_t,
@@ -590,11 +623,16 @@ export {
   shelly_ledstrip_status_t,
   shelly_ledstrip_config_t,
   shelly_ledstrip_effect_t,
+  shelly_ledstrip_control_t,
+  shelly_ledstrip_effect_info_t,
+  shelly_ledstrip_palette_info_t,
+  shelly_ledstrip_webhook_event_t,
 } from './components/LedStrip.js';
 
 // Shelly device types
 export {
   shelly_device_info_data_t,
+  shelly_device_provision_t,
   shelly_device_profile_t,
   shelly_device_update_stage_t,
   shelly_device_update_info_t,
@@ -603,6 +641,7 @@ export {
 
 // Shelly RPC-related types
 export {
+  shelly_rpc_auth_algorithm_t,
   shelly_rpc_auth_request_t,
   shelly_rpc_auth_response_t,
   shelly_rpc_method_error_t,
