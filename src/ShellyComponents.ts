@@ -489,12 +489,26 @@ import {
   shelly_ledstrip_status_t,
   shelly_ledstrip_type_t,
 } from './components/LedStrip.js';
+import {
+  shelly_ir_ui_config_t,
+  shelly_ir_ui_key_t,
+  shelly_ir_ui_status_t,
+  shelly_ir_ui_type_t,
+} from './components/IRComponents/IR_UI.js';
+import {
+  shelly_powerstrip_ui_config_t,
+  shelly_powerstrip_ui_key_t,
+  shelly_powerstrip_ui_status_t,
+  shelly_powerstrip_ui_type_t,
+} from './components/PowerStrip_UI.js';
 import { shelly_virtual_attrs_t } from './components/Virtual.js';
 import { shelly_output_component_attrs_t } from './components/common.js';
 
 export type shelly_component_id_t = number;
 
 export type shelly_component_key_t =
+  | shelly_powerstrip_ui_key_t
+  | shelly_ir_ui_key_t
   | shelly_ble_key_t
   | shelly_bm_key_t
   | shelly_cb_key_t
@@ -610,6 +624,18 @@ type component_entry_t<
 };
 
 export type shelly_component_status_map_t =
+  | component_entry_t<
+      shelly_powerstrip_ui_key_t,
+      shelly_powerstrip_ui_type_t,
+      shelly_powerstrip_ui_config_t,
+      shelly_powerstrip_ui_status_t
+    >
+  | component_entry_t<
+      shelly_ir_ui_key_t,
+      shelly_ir_ui_type_t,
+      shelly_ir_ui_config_t,
+      shelly_ir_ui_status_t
+    >
   | component_entry_t<
       shelly_sys_key_t,
       shelly_sys_type_t,
