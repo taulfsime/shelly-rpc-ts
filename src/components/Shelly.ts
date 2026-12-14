@@ -21,11 +21,7 @@ type shelly_rpc_components_list_item_t<
 };
 
 export type shelly_device_provision_t =
-  | 'pending'
-  | 'confirmed'
-  | 'complete'
-  | 'locked'
-  | 'unmanaged';
+  'pending' | 'confirmed' | 'complete' | 'locked' | 'unmanaged';
 
 export type shelly_device_info_data_t = {
   name: string | null;
@@ -69,10 +65,7 @@ export type shelly_device_location_t = {
 };
 
 export type shelly_device_update_stage_t =
-  | 'beta'
-  | 'stable'
-  | 'test'
-  | 'matter'; // devices with Matter only
+  'beta' | 'stable' | 'test' | 'matter'; // devices with Matter only
 export type shelly_device_update_info_t = {
   version: string;
   build_id: string;

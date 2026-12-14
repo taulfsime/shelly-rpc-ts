@@ -37,10 +37,7 @@ import {
 } from './VirtualComponents/Text.js';
 
 export type shelly_virtual_component_status_source_t =
-  | ''
-  | 'rpc'
-  | 'sys'
-  | 'err';
+  '' | 'rpc' | 'sys' | 'err';
 
 // '' hides it too; a string, so a view the apps add still fits
 export type shelly_virtual_component_view_t =

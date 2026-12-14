@@ -3,12 +3,7 @@ import { shelly_output_component_status_counter_t } from './common.js';
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_bm_battery_type_t =
-  | 'none'
-  | 'lead-vrla'
-  | 'lead-gel'
-  | 'lead-start'
-  | 'lifepo4'
-  | 'li-ion';
+  'none' | 'lead-vrla' | 'lead-gel' | 'lead-start' | 'lifepo4' | 'li-ion';
 
 type shelly_bm_probe_type_t = 'direct' | 'vt';
 
@@ -41,10 +36,7 @@ type shelly_bm_config_soh_t = {
 };
 
 type shelly_bm_status_battery_error_t =
-  | 'overtemperature'
-  | 'undertemperature'
-  | 'overvoltage'
-  | 'undervoltage';
+  'overtemperature' | 'undertemperature' | 'overvoltage' | 'undervoltage';
 
 type shelly_bm_status_battery_t = {
   voltage: number | null;

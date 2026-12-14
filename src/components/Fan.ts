@@ -5,10 +5,7 @@ import { optional_recursive_t } from './helpers.js';
 type shelly_fan_mode_t = 'manual' | 'auto';
 
 type shelly_fan_status_errors_t =
-  | 'overcurrent'
-  | 'overvoltage'
-  | 'undervoltage'
-  | 'overpower';
+  'overcurrent' | 'overvoltage' | 'undervoltage' | 'overpower';
 
 export type shelly_fan_type_t = 'fan';
 export type shelly_fan_key_t = `${shelly_fan_type_t}:${shelly_component_id_t}`;
@@ -72,5 +69,4 @@ export type shelly_fan_rpc_method_map_t = {
 };
 
 export type shelly_fan_webhook_event_t =
-  | 'fan.output_changed'
-  | 'fan.speed_changed';
+  'fan.output_changed' | 'fan.speed_changed';

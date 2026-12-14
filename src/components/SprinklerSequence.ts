@@ -62,5 +62,4 @@ export type shelly_sprinklersequence_rpc_method_map_t = {
 };
 
 export type shelly_sprinklersequence_webhook_event_t =
-  | 'sprinklersequence.start'
-  | 'sprinklersequence.stop';
+  'sprinklersequence.start' | 'sprinklersequence.stop';

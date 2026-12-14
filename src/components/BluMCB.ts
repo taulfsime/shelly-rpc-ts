@@ -6,11 +6,7 @@ import {
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_blumcb_status_errors_t =
-  | 'overcurrent'
-  | 'overvoltage'
-  | 'overpower'
-  | 'software'
-  | 'mechanical';
+  'overcurrent' | 'overvoltage' | 'overpower' | 'software' | 'mechanical';
 
 export type shelly_blumcb_type_t = 'blumcb';
 export type shelly_blumcb_key_t =

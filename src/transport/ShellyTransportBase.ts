@@ -13,9 +13,7 @@ import {
 } from '../ShellyRpc.js';
 
 export type shelly_listener_event_t =
-  | shelly_rpc_notification_method_t
-  | '_StateChanged'
-  | '_DebugLog';
+  shelly_rpc_notification_method_t | '_StateChanged' | '_DebugLog';
 
 export const ShellyDebugLogLevel = {
   ERROR: 0,
@@ -367,5 +365,5 @@ export abstract class ShellyTransportBase {
     return false;
   }
 
-  protected abstract _onSend(req: shelly_rpc_msg_request_t<any>): boolean;
+  protected abstract _onSend(req: shelly_rpc_msg_request_t): boolean;
 }

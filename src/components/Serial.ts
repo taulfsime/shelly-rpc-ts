@@ -2,10 +2,7 @@ import { shelly_component_id_t } from '../ShellyComponents.js';
 import { optional_recursive_t } from './helpers.js';
 
 export type shelly_serial_mode_t =
-  | 'disabled'
-  | 'jsuart'
-  | 'mb_server'
-  | 'mb_client';
+  'disabled' | 'jsuart' | 'mb_server' | 'mb_client';
 
 type shelly_serial_data_bits_t = 7 | 8;
 type shelly_serial_parity_t = 'N' | 'E' | 'O';

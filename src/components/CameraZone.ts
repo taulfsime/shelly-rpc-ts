@@ -50,5 +50,4 @@ export type shelly_camerazone_rpc_method_map_t = {
 };
 
 export type shelly_camerazone_webhook_event_t =
-  | 'camerazone.motion'
-  | 'camerazone.motion_end';
+  'camerazone.motion' | 'camerazone.motion_end';

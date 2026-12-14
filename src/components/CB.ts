@@ -3,10 +3,7 @@ import { shelly_output_component_status_source_t } from './common.js';
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_cb_status_error_t =
-  | 'overtemp'
-  | `overvoltage:${number}`
-  | `undervoltage:${number}`
-  | 'lever';
+  'overtemp' | `overvoltage:${number}` | `undervoltage:${number}` | 'lever';
 
 export type shelly_cb_type_t = 'cb';
 export type shelly_cb_key_t = `${shelly_cb_type_t}:${shelly_component_id_t}`;
@@ -80,7 +77,4 @@ export type shelly_cb_rpc_method_map_t = {
 };
 
 export type shelly_cb_webhook_event_t =
-  | 'cb.on'
-  | 'cb.off'
-  | 'cb.undervoltage'
-  | 'cb.overvoltage';
+  'cb.on' | 'cb.off' | 'cb.undervoltage' | 'cb.overvoltage';

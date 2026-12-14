@@ -14,8 +14,7 @@ type shelly_em1_status_errors_t =
   | 'out_of_range:current'
   | 'ct_type_not_set';
 type shelly_em1_status_flags_t =
-  | 'count_disabled'
-  | shelly_alarms_status_flags_t;
+  'count_disabled' | shelly_alarms_status_flags_t;
 
 export type shelly_em1_type_t = 'em1';
 export type shelly_em1_key_t = `${shelly_em1_type_t}:${shelly_component_id_t}`;

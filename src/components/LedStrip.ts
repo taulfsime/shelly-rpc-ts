@@ -11,13 +11,7 @@ export type shelly_ledstrip_key_t =
 
 // the controls an effect takes, besides on and brightness
 export type shelly_ledstrip_control_t =
-  | 'rgb'
-  | 'bg_rgb'
-  | 'palette'
-  | 'intensity'
-  | 'speed'
-  | 'reverse'
-  | 'audio';
+  'rgb' | 'bg_rgb' | 'palette' | 'intensity' | 'speed' | 'reverse' | 'audio';
 
 export type shelly_ledstrip_effect_info_t = {
   key: shelly_ledstrip_effect_t;

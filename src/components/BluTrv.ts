@@ -225,5 +225,4 @@ export type shelly_blutrv_rpc_method_map_t = {
 };
 
 export type shelly_blutrv_webhook_event_t =
-  | 'blutrv.temperature_change'
-  | 'blutrv.position_change';
+  'blutrv.temperature_change' | 'blutrv.position_change';

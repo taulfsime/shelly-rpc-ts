@@ -15,17 +15,10 @@ type nullable_partial_t<T> = {
 export type shelly_camera_resolution_t = string;
 
 export type shelly_camera_sensitivity_t =
-  | 'very_low'
-  | 'low'
-  | 'medium'
-  | 'high'
-  | 'very_high';
+  'very_low' | 'low' | 'medium' | 'high' | 'very_high';
 
 export type shelly_camera_streamer_state_t =
-  | 'stopped'
-  | 'starting'
-  | 'running'
-  | 'stopping';
+  'stopped' | 'starting' | 'running' | 'stopping';
 
 export type shelly_camera_stream_config_t = {
   resolution: shelly_camera_resolution_t;

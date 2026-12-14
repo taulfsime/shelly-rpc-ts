@@ -46,5 +46,4 @@ export type shelly_temperature_rpc_method_map_t = {
 };
 
 export type shelly_temperature_webhook_event_t =
-  | 'temperature.change'
-  | 'temperature.measurement';
+  'temperature.change' | 'temperature.measurement';

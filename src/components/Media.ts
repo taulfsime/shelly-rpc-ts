@@ -3,10 +3,7 @@ export type shelly_media_type_t = 'media';
 export type shelly_media_key_t = shelly_media_type_t;
 
 export type shelly_media_media_type_t =
-  | 'RADIO'
-  | 'AUDIO'
-  | 'RINGTONE'
-  | 'ALERT';
+  'RADIO' | 'AUDIO' | 'RINGTONE' | 'ALERT';
 
 type shelly_media_base_file_type_t = {
   id: number;
