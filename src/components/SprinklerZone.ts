@@ -2,10 +2,7 @@ import { shelly_component_id_t } from '../ShellyComponents.js';
 import { optional_recursive_t } from './helpers.js';
 
 export type shelly_sprinklerzone_source_t =
-  | 'rpc'
-  | 'button'
-  | 'sequence'
-  | 'timer';
+  'rpc' | 'button' | 'sequence' | 'timer';
 
 export type shelly_sprinklerzone_type_t = 'sprinklerzone';
 export type shelly_sprinklerzone_key_t =
@@ -67,5 +64,4 @@ export type shelly_sprinklerzone_rpc_method_map_t = {
 };
 
 export type shelly_sprinklerzone_webhook_event_t =
-  | 'sprinklerzone.start'
-  | 'sprinklerzone.stop';
+  'sprinklerzone.start' | 'sprinklerzone.stop';

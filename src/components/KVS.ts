@@ -1,10 +1,6 @@
 type shelly_kvs_key_t = string;
 type shelly_kvs_value_t =
-  | number
-  | string
-  | boolean
-  | null
-  | Record<string, unknown>;
+  number | string | boolean | null | Record<string, unknown>;
 type shelly_kvs_etag_t = string;
 
 export type shelly_kvs_rev_t = number;

@@ -22,28 +22,20 @@ type shelly_bthomecontrol_input_body_t<T = null> = {
     [
       obj_key: `${shelly_bthomesensor_object_id_t}:${shelly_bthomesensor_object_index_t}`
     ]: {
-      [K in
-        | shelly_bthomedevice_event_t
-        | `${shelly_bthomedevice_event_t}@${number}`]?: T;
+      [
+        K in
+          | shelly_bthomedevice_event_t
+          | `${shelly_bthomedevice_event_t}@${number}`
+      ]?: T;
     };
   };
 };
 
 type shelly_bthomecontrol_input_cover_action_t =
-  | 'close'
-  | 'open'
-  | 'cycle'
-  | 'step_up'
-  | 'step_down'
-  | 'step_cycle';
+  'close' | 'open' | 'cycle' | 'step_up' | 'step_down' | 'step_cycle';
 type shelly_bthomecontrol_input_switch_action_t = 'on' | 'off' | 'toggle';
 type shelly_bthomecontrol_input_light_action_t =
-  | 'on'
-  | 'off'
-  | 'toggle'
-  | 'dim_up'
-  | 'dim_down'
-  | 'dim_cycle';
+  'on' | 'off' | 'toggle' | 'dim_up' | 'dim_down' | 'dim_cycle';
 
 // the firmware doesn't check an action against the output's type
 export type shelly_bthomecontrol_action_t =
@@ -94,10 +86,7 @@ export type shelly_bthomecontrol_any_mapping_t = {
 };
 
 type shelly_bthomecontrol_learning_stage_t =
-  | 'press'
-  | 'done'
-  | 'remove'
-  | 'error';
+  'press' | 'done' | 'remove' | 'error';
 
 type shelly_bthomecontrol_learning_err_t = {
   code: number;

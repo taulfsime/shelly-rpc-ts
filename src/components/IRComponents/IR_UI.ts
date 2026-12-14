@@ -38,8 +38,7 @@ export type shelly_ir_ui_rpc_method_map_t = {
               [K in shelly_ir_ui_indication_key_t]?:
                 | {
                     [F in keyof shelly_ir_ui_indication_t]?:
-                      | shelly_ir_ui_indication_t[F]
-                      | null;
+                      shelly_ir_ui_indication_t[F] | null;
                   }
                 | null;
             }

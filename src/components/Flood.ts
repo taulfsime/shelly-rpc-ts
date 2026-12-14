@@ -46,6 +46,4 @@ export type shelly_flood_rpc_method_map_t = {
 };
 
 export type shelly_flood_webhook_event_t =
-  | 'flood.alarm'
-  | 'flood.alarm_off'
-  | 'flood.cable_unplugged';
+  'flood.alarm' | 'flood.alarm_off' | 'flood.cable_unplugged';

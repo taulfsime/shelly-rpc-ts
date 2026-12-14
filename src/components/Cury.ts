@@ -7,10 +7,7 @@ export type shelly_cury_key_t =
   `${shelly_cury_type_t}:${shelly_component_id_t}`;
 
 export type shelly_cury_vial_fault_t =
-  | 'non_genuine'
-  | 'tag_error'
-  | 'expired'
-  | 'empty';
+  'non_genuine' | 'tag_error' | 'expired' | 'empty';
 
 export type shelly_cury_mode_t =
   | 'bedroom'

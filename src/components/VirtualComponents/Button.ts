@@ -8,10 +8,7 @@ export type shelly_button_key_t =
   `${shelly_button_type_t}:${shelly_component_id_t}`;
 
 export type shelly_button_event_t =
-  | 'single_push'
-  | 'double_push'
-  | 'long_push'
-  | 'triple_push';
+  'single_push' | 'double_push' | 'long_push' | 'triple_push';
 
 export type shelly_button_status_t = {};
 

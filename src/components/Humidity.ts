@@ -45,5 +45,4 @@ export type shelly_humidity_rpc_method_map_t = {
 };
 
 export type shelly_humidity_webhook_event_t =
-  | 'humidity.change'
-  | 'humidity.measurement';
+  'humidity.change' | 'humidity.measurement';

@@ -21,11 +21,7 @@ type shelly_addon_type_t =
   | shelly_lora_addon_config_type_t
   | null;
 type shelly_sys_wakeup_reason_boot_t =
-  | 'poweron'
-  | 'software_restart'
-  | 'deepsleep_wake'
-  | 'internal'
-  | 'unknown';
+  'poweron' | 'software_restart' | 'deepsleep_wake' | 'internal' | 'unknown';
 type shelly_sys_wakeup_reason_cause_t =
   | 'button'
   | 'usb'

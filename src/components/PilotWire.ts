@@ -3,21 +3,12 @@ import { shelly_output_component_status_counter_t } from './common.js';
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_pilotwire_mode_t =
-  | 'comfort'
-  | 'eco'
-  | 'frost_protect'
-  | 'off'
-  | 'comfort-1'
-  | 'comfort-2';
+  'comfort' | 'eco' | 'frost_protect' | 'off' | 'comfort-1' | 'comfort-2';
 
 type shelly_pilotwire_initial_mode_t = shelly_pilotwire_mode_t | 'restore_last';
 
 type shelly_pilotwire_status_errors_t =
-  | 'overcurrent'
-  | 'overpower'
-  | 'overvoltage'
-  | 'undervoltage'
-  | 'overtemp';
+  'overcurrent' | 'overpower' | 'overvoltage' | 'undervoltage' | 'overtemp';
 
 export type shelly_pilotwire_type_t = 'pilotwire';
 export type shelly_pilotwire_key_t =

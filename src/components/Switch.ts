@@ -6,17 +6,10 @@ import {
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_switch_status_errors_t =
-  | 'overtemp'
-  | 'overpower'
-  | 'overvoltage'
-  | 'undervoltage';
+  'overtemp' | 'overpower' | 'overvoltage' | 'undervoltage';
 
 type shelly_switch_counter_type_t =
-  | 'aenergy'
-  | 'ret_aenergy'
-  | 'on_time'
-  | 'switch_on'
-  | 'on_above_thr';
+  'aenergy' | 'ret_aenergy' | 'on_time' | 'switch_on' | 'on_above_thr';
 
 type shelly_switch_set_error_t = {
   code: number;

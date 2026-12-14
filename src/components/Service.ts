@@ -4,11 +4,7 @@ import { shelly_virtual_component_key_t } from './Virtual.js';
 import { shelly_object_key_t } from './VirtualComponents/Object.js';
 
 type shelly_service_status_state_t =
-  | 'init'
-  | 'running'
-  | 'restarting'
-  | 'terminated'
-  | 'disabled';
+  'init' | 'running' | 'restarting' | 'terminated' | 'disabled';
 
 export type shelly_service_type_t = 'service';
 export type shelly_service_key_t =

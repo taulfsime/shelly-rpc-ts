@@ -1,18 +1,10 @@
 import { optional_recursive_t } from './helpers.js';
 
 type shelly_pill_mode_t =
-  | 'onewire'
-  | 'dht22'
-  | 'analog_in'
-  | 'ssr'
-  | 'digital_io'
-  | 'serial';
+  'onewire' | 'dht22' | 'analog_in' | 'ssr' | 'digital_io' | 'serial';
 
 type shelly_pill_pin_mode_t =
-  | 'none'
-  | 'reserved'
-  | 'digital_in'
-  | 'digital_out';
+  'none' | 'reserved' | 'digital_in' | 'digital_out';
 
 export type shelly_pill_type_t = 'pill';
 export type shelly_pill_key_t = shelly_pill_type_t;

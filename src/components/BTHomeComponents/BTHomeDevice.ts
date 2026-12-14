@@ -3,10 +3,7 @@ import { optional_recursive_t } from '../helpers.js';
 import { shelly_bthomesensor_key_t } from './BTHomeSensor.js';
 
 type shelly_bthomedevice_status_errors_t =
-  | 'key_missing_or_bad'
-  | 'decrypt_failed'
-  | 'parse_failed'
-  | 'unencrypted_data';
+  'key_missing_or_bad' | 'decrypt_failed' | 'parse_failed' | 'unencrypted_data';
 
 export type shelly_bthomedevice_type_t = 'bthomedevice';
 export type shelly_bthomedevice_key_t =

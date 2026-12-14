@@ -47,6 +47,4 @@ export type shelly_smoke_rpc_method_map_t = {
 };
 
 export type shelly_smoke_webhook_event_t =
-  | 'smoke.alarm'
-  | 'smoke.alarm_off'
-  | 'smoke.alarm_test';
+  'smoke.alarm' | 'smoke.alarm_off' | 'smoke.alarm_test';

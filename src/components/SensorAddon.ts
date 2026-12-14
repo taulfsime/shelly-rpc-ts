@@ -65,9 +65,11 @@ export type shelly_sensor_addon_rpc_method_map_t = {
         [key in shelly_temperature_key_t | shelly_humidity_key_t]?: {};
       };
     } & {
-      [key in
-        | shelly_sensor_addon_peripheral_analog_in_t
-        | shelly_sensor_addon_peripheral_digital_in_t]?: {
+      [
+        key in
+          | shelly_sensor_addon_peripheral_analog_in_t
+          | shelly_sensor_addon_peripheral_digital_in_t
+      ]?: {
         [key in shelly_input_key_t]?: {};
       };
     } & {
@@ -109,7 +111,9 @@ export type shelly_sensor_addon_rpc_method_map_t = {
 
 // Shelly Plus Uni: the same methods and params as the Sensor Add-on
 export type shelly_uni_rpc_method_map_t = {
-  [K in keyof shelly_sensor_addon_rpc_method_map_t as K extends `SensorAddon.${infer M}`
-    ? `Uni.${M}`
-    : never]: shelly_sensor_addon_rpc_method_map_t[K];
+  [
+    K in keyof shelly_sensor_addon_rpc_method_map_t as K extends `SensorAddon.${infer M}`
+      ? `Uni.${M}`
+      : never
+  ]: shelly_sensor_addon_rpc_method_map_t[K];
 };

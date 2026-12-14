@@ -304,13 +304,10 @@ export type shelly_rpc_msg_response_error_t = shelly_rpc_msg_response_base_t & {
 };
 
 export type shelly_rpc_msg_response_t<K extends shelly_rpc_method_t> =
-  | shelly_rpc_msg_response_result_t<K>
-  | shelly_rpc_msg_response_error_t;
+  shelly_rpc_msg_response_result_t<K> | shelly_rpc_msg_response_error_t;
 
 export type shelly_rpc_notification_method_t =
-  | 'NotifyStatus'
-  | 'NotifyFullStatus'
-  | 'NotifyEvent';
+  'NotifyStatus' | 'NotifyFullStatus' | 'NotifyEvent';
 
 type shelly_rpc_notification_base_t = {
   src: string;

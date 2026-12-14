@@ -41,5 +41,4 @@ export type shelly_occupancy_rpc_method_map_t = {
 };
 
 export type shelly_occupancy_webhook_event_t =
-  | 'occupancy.object_enter'
-  | 'occupancy.object_leave';
+  'occupancy.object_enter' | 'occupancy.object_leave';

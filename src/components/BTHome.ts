@@ -58,8 +58,7 @@ export type shelly_bthome_discovery_done_event_t = {
 };
 
 export type shelly_bthome_component_type_t =
-  | shelly_bthomedevice_type_t
-  | shelly_bthomesensor_type_t;
+  shelly_bthomedevice_type_t | shelly_bthomesensor_type_t;
 
 export type shelly_bthome_rpc_method_map_t = {
   'BTHome.GetStatus': {
@@ -81,10 +80,9 @@ export type shelly_bthome_rpc_method_map_t = {
   'BTHome.AddDevice': {
     params: {
       config: {
-        [key in keyof Omit<
-          shelly_bthomedevice_config_t,
-          'id'
-        >]?: shelly_bthomedevice_config_t[key];
+        [
+          key in keyof Omit<shelly_bthomedevice_config_t, 'id'>
+        ]?: shelly_bthomedevice_config_t[key];
       };
       id?: shelly_component_id_t;
       attrs?: {
