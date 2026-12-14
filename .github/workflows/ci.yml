@@ -10,8 +10,8 @@ jobs:
   code-format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci --prefer-offline --no-audit --no-fund
@@ -20,8 +20,8 @@ jobs:
   types-compile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci --prefer-offline --no-audit --no-fund
@@ -30,8 +30,8 @@ jobs:
   run-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci --prefer-offline --no-audit --no-fund
@@ -40,10 +40,10 @@ jobs:
   # verify-commit-msg:
   #   runs-on: ubuntu-latest
   #   steps:
-  #     - uses: actions/checkout@v3
+  #     - uses: actions/checkout@v7
   #       with:
   #         fetch-depth: 0 # Fetch all history
-  #     - uses: actions/setup-node@v3
+  #     - uses: actions/setup-node@v7
   #       with:
   #         node-version: 24
   #     - run: npm ci --prefer-offline --no-audit --no-fund
@@ -59,11 +59,11 @@ jobs:
   #     contents: write
   #   if: github.ref == 'refs/heads/main'
   #   steps:
-  #     - uses: actions/checkout@v3
+  #     - uses: actions/checkout@v7
   #       with:
   #         fetch-depth: 0 # Fetch all history for changelog generation
   #         token: ${{ secrets.GITHUB_TOKEN }}
-  #     - uses: actions/setup-node@v3
+  #     - uses: actions/setup-node@v7
   #       with:
   #         node-version: 24
   #     - run: npm ci --prefer-offline --no-audit --no-fund
@@ -115,6 +115,11 @@ jobs:
   #           git push
   #         fi
 
+  # stages the new version through npm trusted publishing, with no token: the
+  # package's trusted publisher on npmjs.com names this repo and this file
+  # (ci.yml). It is released once approved with 2FA on npmjs.com or by
+  # `npm stage approve <id>` (npm's recommendation: CI alone never releases).
+  # Node 24 comes with npm 11, which trusted publishing needs (11.5.1 or newer)
   deploy:
     needs: [code-format, types-compile, run-tests]
     runs-on: ubuntu-latest
@@ -123,8 +128,8 @@ jobs:
       contents: read
     if: github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org/'
@@ -147,6 +152,6 @@ jobs:
           else
             echo "published_version=" >> "$GITHUB_OUTPUT"
           fi
-      - name: Publish if not published
+      - name: Stage if not published
         if: steps.check_version.outputs.published_version == ''
-        run: npm publish --provenance --access public
+        run: npm stage publish . --access public
