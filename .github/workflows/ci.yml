@@ -115,10 +115,9 @@ jobs:
   #           git push
   #         fi
 
-  # stages the new version through npm trusted publishing, with no token: the
-  # package's trusted publisher on npmjs.com names this repo and this file
-  # (ci.yml). It is released once approved with 2FA on npmjs.com or by
-  # `npm stage approve <id>` (npm's recommendation: CI alone never releases).
+  # publishes the new version through npm trusted publishing, with no token:
+  # the package's trusted publisher on npmjs.com names this repo and this file
+  # (ci.yml); provenance is attached by itself.
   # Node 24 comes with npm 11, which trusted publishing needs (11.5.1 or newer)
   deploy:
     needs: [code-format, types-compile, run-tests]
@@ -152,6 +151,6 @@ jobs:
           else
             echo "published_version=" >> "$GITHUB_OUTPUT"
           fi
-      - name: Stage if not published
+      - name: Publish if not published
         if: steps.check_version.outputs.published_version == ''
-        run: npm stage publish . --access public
+        run: npm publish --access public
